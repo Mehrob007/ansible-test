@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Ansible DevOps Lab — {{ ansible_facts['hostname'] }}</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #0f172a;
+      color: #e2e8f0;
+      max-width: 760px;
+      margin: 48px auto;
+      padding: 0 24px;
+    }
+    .card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 24px 28px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    }
+    h1 { margin-top: 0; color: #38bdf8; }
+    .badge {
+      display: inline-block;
+      background: #065f46;
+      color: #6ee7b7;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+    td {
+      padding: 10px 0;
+      border-bottom: 1px solid #334155;
+    }
+    td:first-child { color: #94a3b8; width: 42%; }
+    code {
+      background: #0f172a;
+      padding: 3px 8px;
+      border-radius: 6px;
+      color: #f8fafc;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <span class="badge">MANAGED BY ANSIBLE</span>
+    <h1>Стенд развернут автоматически</h1>
+    <p>Эта страница сгенерирована шаблоном Jinja2 и задеплоена на ВМ через <code>ansible-playbook</code>.</p>
+    <table>
+      <tr><td>Имя хоста (Hostname)</td><td><code>{{ ansible_facts['hostname'] }}</code></td></tr>
+      <tr><td>ОС внутри ВМ</td><td><code>{{ ansible_facts['distribution'] }} {{ ansible_facts['distribution_version'] }}</code></td></tr>
+      <tr><td>Ядро Linux ВМ</td><td><code>{{ ansible_facts['kernel'] }}</code></td></tr>
+      <tr><td>Внутренний IP (LAN)</td><td><code>{{ lan_ip }}</code></td></tr>
+      <tr><td>Связь с БД (db1.lab)</td><td><code>10.10.10.12:6379 (Redis OK)</code></td></tr>
+      <tr><td>Ресурсы ВМ</td><td><code>{{ ansible_facts['processor_vcpus'] }} vCPU / {{ ansible_facts['memtotal_mb'] }} MB RAM</code></td></tr>
+    </table>
+  </div>
+</body>
+</html>
+

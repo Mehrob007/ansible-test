@@ -1,0 +1,100 @@
+---
+- name: "1. Базовая подготовка всех серверов (Baseline)"
+  hosts: lab
+  become: true
+  tasks:
+    - name: Обновить кэш пакетов APT
+      ansible.builtin.apt:
+        update_cache: true
+        cache_valid_time: 3600
+
+    - name: Установить базовые утилиты администратора
+      ansible.builtin.apt:
+        name:
+          - curl
+          - htop
+          - vim
+          - net-tools
+        state: present
+
+    - name: Прописать внутренние имена ВМ в /etc/hosts (внутренняя сеть 10.10.10.0/24)
+      ansible.builtin.blockinfile:
+        path: /etc/hosts
+        marker: "# {mark} ANSIBLE LAB HOSTS"
+        block: |
+          10.10.10.11 web1.lab web1
+          10.10.10.12 db1.lab db1
+
+- name: "2. Настройка сервера данных (Redis на db1)"
+  hosts: dbservers
+  become: true
+  tasks:
+    - name: Установить Redis Server
+      ansible.builtin.apt:
+        name: redis-server
+        state: present
+
+    - name: Настроить Redis на прослушивание внутренней сети (10.10.10.12)
+      ansible.builtin.lineinfile:
+        path: /etc/redis/redis.conf
+        regexp: '^bind '
+        line: "bind 127.0.0.1 {{ lan_ip }}"
+      notify: Restart Redis
+    
+    - name: Задать пароль подключения к Redis
+      ansible.builtin.lineinfile:
+        path: /etc/redis/redis.conf
+        regexp: '^#?\s*requirepass '
+        line: "requirepass DevOpsSecret123"
+      notify: Restart Redis 
+
+    - name: Убедиться, что служба Redis запущена и добавлена в автозагрузку
+      ansible.builtin.service:
+        name: redis-server
+        state: started
+        enabled: true
+
+  handlers:
+    - name: Restart Redis
+      ansible.builtin.service:
+        name: redis-server
+        state: restarted
+
+- name: "3. Настройка веб-сервера (Nginx на web1)"
+  hosts: webservers
+  become: true
+  tasks:
+    - name: Установить Nginx и redis-tools (для проверки связи с db1)
+      ansible.builtin.apt:
+        name:
+          - nginx
+          - redis-tools
+        state: present
+
+    - name: Проверить сетевую доступность Redis на db1 (10.10.10.12:6379) с web1
+      ansible.builtin.wait_for:
+        host: db1.lab
+        port: 6379
+        timeout: 10
+
+    - name: Сгенерировать HTML-дашборд из шаблона Jinja2
+      ansible.builtin.template:
+        src: templates/index.html.j2
+        dest: /var/www/html/index.html
+        owner: www-data
+        group: www-data
+        mode: "0644"
+      notify: Reload Nginx
+
+    - name: Убедиться, что Nginx запущен и добавлен в автозагрузку
+      ansible.builtin.service:
+        name: nginx
+        state: started
+        enabled: true
+
+  handlers:
+    - name: Reload Nginx
+      ansible.builtin.service:
+        name: nginx
+        state: reloaded
+
