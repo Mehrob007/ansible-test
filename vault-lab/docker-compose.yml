@@ -1,0 +1,85 @@
+services:
+  vault:
+    image: hashicorp/vault:latest
+    container_name: ayon-vault
+    restart: unless-stopped
+    command: server
+    ports:
+      # Публикуем только на localhost (в продакшене — только во внутреннюю сеть / VPN)
+      - "127.0.0.1:8200:8200"
+    environment:
+      VAULT_ADDR: "https://127.0.0.1:8200"
+      VAULT_CACERT: "/vault/tls/ca.crt"
+    # Security Requirements: блокировка страниц памяти от сброса в swap + запрет core dumps
+    cap_add:
+      - IPC_LOCK
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+      core: 0
+    volumes:
+      - ./config/vault.hcl:/vault/config/vault.hcl:ro
+      - ./.runtime/tls:/vault/tls:ro
+      - vault-raft-data:/vault/file
+      - vault-audit-logs:/vault/logs
+    networks:
+      - vault-net
+
+  # Пример Подхода А: Vault Agent сам авторизуется по AppRole и кладёт секреты в RAM (tmpfs)
+  vault-agent-gateway:
+    image: hashicorp/vault:latest
+    container_name: ayon-vault-agent-gateway
+    profiles: ["apps"]
+    restart: unless-stopped
+    command: agent -config=/vault/config/agent-gateway.hcl
+    cap_add:
+      - IPC_LOCK
+    volumes:
+      - ./config/agent-gateway.hcl:/vault/config/agent-gateway.hcl:ro
+      - ./.runtime/tls:/vault/tls:ro
+      - ./.runtime/approle-gateway:/approle:ro
+      - gateway-ram-secrets:/secrets
+    depends_on:
+      - vault
+    networks:
+      - vault-net
+
+  # Имитация сервиса device-gateway, который просто читает готовые секреты из RAM-папки /secrets
+  device-gateway-demo:
+    image: alpine:latest
+    container_name: ayon-device-gateway-demo
+    profiles: ["apps"]
+    restart: unless-stopped
+    command: >
+      sh -c '
+        echo "[device-gateway] Ожидание секретов от Vault Agent в RAM (/secrets/gateway.env)...";
+        while [ ! -s /secrets/gateway.env ]; do sleep 1; done;
+        echo "[device-gateway] Секреты успешно получены из оперативной памяти!";
+        . /secrets/gateway.env;
+        echo "[device-gateway] Подключаюсь к БД как пользователь: $$POSTGRES_USER (длина пароля: $${#POSTGRES_PASSWORD} симв.)";
+        echo "[device-gateway] Пароль Redis загружен (длина: $${#REDIS_PASSWORD} симв.)";
+        tail -f /dev/null
+      '
+    volumes:
+      - gateway-ram-secrets:/secrets:ro
+    depends_on:
+      - vault-agent-gateway
+    networks:
+      - vault-net
+
+volumes:
+  vault-raft-data:
+  vault-audit-logs:
+  # Секреты для контейнеров рендерятся строго в tmpfs (в ОЗУ, никогда не пишутся на диск!)
+  gateway-ram-secrets:
+    driver: local
+    driver_opts:
+      type: tmpfs
+      device: tmpfs
+      o: "size=16m,mode=0750,uid=100,gid=1000"
+
+networks:
+  vault-net:
+    driver: bridge
+
