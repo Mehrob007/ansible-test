@@ -23,7 +23,7 @@ cat > "$TLS_DIR/openssl-san.cnf" <<EOF
 [req]
 distinguished_name = req_distinguished_name
 req_extensions     = v3_req
-prompt             = no
+prompt             = no 
 
 [req_distinguished_name]
 CN = vault
