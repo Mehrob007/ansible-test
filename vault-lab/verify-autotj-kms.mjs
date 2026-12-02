@@ -24,7 +24,7 @@ async function expectError(title, fn) {
   } catch (err) {
     logPass(title, err.message)
   }
-}
+} 
 
 async function main() {
   // 1. Локальная инициализация DataKeys (как сейчас работает auto-tj с FIELD_KEK_LOCAL)
