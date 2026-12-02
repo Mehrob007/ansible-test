@@ -27,7 +27,7 @@ docker compose up -d vault
 ./step3-configure-ayon.sh
 
 # 5. Запустить живую демонстрацию: Vault Agent + проверка 403 отказа + шифрование пломбы
-./step4-test-services.sh
+./step4-test-services.sh 
 ```
 
 ## Полезные команды для экспериментов
