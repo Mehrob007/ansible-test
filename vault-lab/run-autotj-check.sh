@@ -30,7 +30,7 @@ EOF
 
 # Политика оператора миграции/ротации ключей (для джобы importer keys:init/rotate/rewrap)
 vault_cmd policy write autotj-operator - <<'EOF' >/dev/null
-path "transit/encrypt/autotj-field-kek" {
+path "transit/encrypt/autotj-field-kek" { 
   capabilities = ["update"]
 }
 path "transit/decrypt/autotj-field-kek" {
