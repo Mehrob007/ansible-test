@@ -67,3 +67,4 @@ echo " ТЕСТ 4. Проверка Audit Log (все действия запи�
 echo "======================================================================"
 docker exec ayon-vault tail -n 2 /vault/logs/audit.log | jq -c '{time, type, path: .request.path, remote: .auth.display_name, error: .error}'
 
+ 
