@@ -32,7 +32,7 @@ else
 fi
 
 echo "==> Ожидание выбора лидера Raft..."
-sleep 2
+sleep 2 
 
 ROOT_TOKEN="$(jq -r '.root_token' "$INIT_FILE")"
 
