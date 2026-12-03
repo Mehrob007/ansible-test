@@ -207,3 +207,4 @@ main().catch((err) => {
   console.error("❌ Фатальная ошибка проверки:", err)
   process.exit(1)
 })
+ 
