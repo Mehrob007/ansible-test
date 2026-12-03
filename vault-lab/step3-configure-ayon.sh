@@ -32,7 +32,7 @@ echo "==> 4. Загрузка HCL-политик минимальных прив
 vault_cmd policy write device-gateway - < "$DIR/policies/device-gateway.hcl"
 vault_cmd policy write seal-commander - < "$DIR/policies/seal-commander.hcl"
 
-echo "==> 5. Включение машинной аутентификации AppRole и создание ролей сервисов..."
+echo "==> 5. Включение машинной аутентификации AppRole и создание ролей сервисов..." 
 vault_cmd auth list | grep -q '^approle/' || vault_cmd auth enable approle
 
 # Роль для шлюза устройств (видит только БД и Redis, токен живёт 1 час)
