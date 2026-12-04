@@ -100,7 +100,7 @@ users:
     groups: [sudo, adm]
     shell: /bin/bash
     sudo: ALL=(ALL) NOPASSWD:ALL
-    lock_passwd: false
+    lock_passwd: false 
     plain_text_passwd: devops
     ssh_authorized_keys:
       - ${pubkey}
