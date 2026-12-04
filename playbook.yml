@@ -35,7 +35,7 @@
         state: present
 
     - name: Настроить Redis на прослушивание внутренней сети (10.10.10.12)
-      ansible.builtin.lineinfile:
+      ansible.builtin.lineinfile: 
         path: /etc/redis/redis.conf
         regexp: '^bind '
         line: "bind 127.0.0.1 {{ lan_ip }}"
