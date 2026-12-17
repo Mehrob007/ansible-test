@@ -33,7 +33,7 @@ basicConstraints = CA:FALSE
 keyUsage         = digitalSignature, keyEncipherment
 extendedKeyUsage = serverAuth
 subjectAltName   = @alt_names 
-
+ 
 [alt_names]
 DNS.1 = vault
 DNS.2 = localhost
