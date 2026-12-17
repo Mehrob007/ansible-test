@@ -29,7 +29,7 @@ echo "==> 3. Создание НЕЭКСПОРТИРУЕМОГО главног�
 vault_cmd write -f transit/keys/seal-master type=aes256-gcm96 >/dev/null
 
 echo "==> 4. Загрузка HCL-политик минимальных привилегий (Least Privilege)..."
-vault_cmd policy write device-gateway - < "$DIR/policies/device-gateway.hcl"
+vault_cmd policy write device-gateway - < "$DIR/policies/device-gateway.hcl" 
 vault_cmd policy write seal-commander - < "$DIR/policies/seal-commander.hcl"
 
 echo "==> 5. Включение машинной аутентификации AppRole и создание ролей сервисов..." 
