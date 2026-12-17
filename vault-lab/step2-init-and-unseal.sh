@@ -27,7 +27,7 @@ if [[ "$SEALED" == "true" ]]; then
     docker exec ayon-vault vault operator unseal "$KEY" >/dev/null
   done
   echo "==> Vault успешно распечатан (Sealed: false)!"
-else
+else 
   echo "==> Vault уже распечатан (Sealed: false)."
 fi
 
