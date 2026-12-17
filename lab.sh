@@ -181,7 +181,7 @@ create_and_start_vm() {
   VBoxManage storageattach "$vm_name" --storagectl="SATA" --port=1 --device=0 --type=dvddrive --medium="$seed_iso"
 
   echo "==> Запуск $vm_name в фоновом режиме (headless)..."
-  VBoxManage startvm "$vm_name" --type headless
+  VBoxManage startvm "$vm_name" --type headless 
 }
 
 wait_for_ssh() {
