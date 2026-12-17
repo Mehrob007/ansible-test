@@ -38,7 +38,7 @@
       ansible.builtin.lineinfile: 
         path: /etc/redis/redis.conf
         regexp: '^bind '
-        line: "bind 127.0.0.1 {{ lan_ip }}"
+        line: "bind 127.0.0.1 {{ lan_ip }}" 
       notify: Restart Redis
     
     - name: Задать пароль подключения к Redis
