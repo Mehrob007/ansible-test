@@ -20,3 +20,4 @@
 - Note #18 (2026-12-24): verified lab workflow and configuration step 18.
 - Note #19 (2026-12-24): verified lab workflow and configuration step 19.
 - Note #20 (2026-12-24): verified lab workflow and configuration step 20.
+- Note #21 (2026-12-24): verified lab workflow and configuration step 21.
