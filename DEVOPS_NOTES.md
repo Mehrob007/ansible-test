@@ -39,3 +39,4 @@
 - Note #37 (2026-12-25): verified lab workflow and configuration step 37.
 - Note #38 (2026-12-25): verified lab workflow and configuration step 38.
 - Note #39 (2026-12-25): verified lab workflow and configuration step 39.
+- Note #40 (2026-12-25): verified lab workflow and configuration step 40.
