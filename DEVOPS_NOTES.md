@@ -50,3 +50,4 @@
 - Note #48 (2026-12-27): verified lab workflow and configuration step 48.
 - Note #49 (2026-12-27): verified lab workflow and configuration step 49.
 - Note #50 (2026-12-27): verified lab workflow and configuration step 50.
+- Note #51 (2026-12-27): verified lab workflow and configuration step 51.
