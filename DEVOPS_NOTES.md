@@ -63,3 +63,4 @@
 - Note #61 (2026-12-27): verified lab workflow and configuration step 61.
 - Note #62 (2026-12-27): verified lab workflow and configuration step 62.
 - Note #63 (2026-12-27): verified lab workflow and configuration step 63.
+- Note #64 (2026-12-27): verified lab workflow and configuration step 64.
