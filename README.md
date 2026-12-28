@@ -35,7 +35,17 @@
    ./lab.sh status     # статус виртуалок
    ./lab.sh ssh web1   # зайти внутрь web1 по SSH
    ./lab.sh ssh db1    # зайти внутрь db1 по SSH
-   ./lab.sh down       # удалить обе ВМ после тренировки 
+   ./lab.sh down       # удалить обе ВМ после тренировки
    ```
 
- 
+## Частые команды и отладка
+
+- **Запуск только веб-сервера или БД (по тегам):**
+  ```bash
+  ansible-playbook playbook.yml --tags nginx
+  ansible-playbook playbook.yml --tags redis
+  ```
+- **Проверка синтаксиса и линтера:**
+  ```bash
+  ./lab.sh lint
+  ```
