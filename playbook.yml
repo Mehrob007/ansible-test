@@ -2,6 +2,7 @@
 - name: "1. Базовая подготовка всех серверов (Baseline)"
   hosts: lab
   become: true
+  tags: [baseline]
   tasks:
     - name: Обновить кэш пакетов APT
       ansible.builtin.apt:
@@ -28,6 +29,7 @@
 - name: "2. Настройка сервера данных (Redis на db1)"
   hosts: dbservers
   become: true
+  tags: [redis, db]
   tasks:
     - name: Установить Redis Server
       ansible.builtin.apt:
@@ -63,6 +65,7 @@
 - name: "3. Настройка веб-сервера (Nginx на web1)"
   hosts: webservers
   become: true
+  tags: [nginx, web]
   tasks:
     - name: Установить Nginx и redis-tools (для проверки связи с db1)
       ansible.builtin.apt:
