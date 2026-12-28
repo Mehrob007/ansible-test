@@ -277,11 +277,16 @@ case "${1:-help}" in
   down)   cmd_down ;;
   status) cmd_status ;;
   ssh)    shift; cmd_ssh "${1:-web1}" ;;
+  lint)
+    ansible-playbook --syntax-check "$LAB_DIR/playbook.yml"
+    ansible-lint "$LAB_DIR/playbook.yml"
+    ;;
   *)
     echo "Управление локальным Ansible-стендом (VirtualBox + Ubuntu 24.04):"
     echo "  ./lab.sh up          — скачать образ, создать и запустить 2 ВМ (web1, db1)"
     echo "  ./lab.sh status      — показать статус ВМ"
     echo "  ./lab.sh ssh web1    — зайти по SSH внутрь ВМ (web1 или db1)"
+    echo "  ./lab.sh lint        — проверить синтаксис и линтер playbook.yml"
     echo "  ./lab.sh down        — полностью остановить и удалить тестовые ВМ"
     ;;
 esac
