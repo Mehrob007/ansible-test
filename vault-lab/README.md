@@ -44,3 +44,10 @@ docker compose up -d vault
   docker compose --profile apps down -v
   ```
 
+## Проверка интеграции с внешним проектом (`auto-tj`)
+
+```bash
+./run-autotj-check.sh
+```
+Скрипт проверяет доверие корпоративному УЦ (`NODE_EXTRA_CA_CERTS`), `rewrap` ключей данных в Transit, политику `decrypt-only`, изоляцию тенантов (`403`) и ротацию ключа со снятием Raft-снапшота.
+
