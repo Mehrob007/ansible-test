@@ -70,3 +70,4 @@
 - Note #68 (2026-12-29): verified lab workflow and configuration step 68.
 - Note #69 (2026-12-29): verified lab workflow and configuration step 69.
 - Note #70 (2026-12-29): verified lab workflow and configuration step 70.
+- Note #71 (2026-12-29): verified lab workflow and configuration step 71.
