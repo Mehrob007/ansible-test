@@ -1,0 +1,8 @@
+---
+admin_packages:
+  - curl
+  - htop
+  - vim
+  - net-tools
+
+redis_port: 6379
