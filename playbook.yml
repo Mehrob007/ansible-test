@@ -70,10 +70,10 @@
           - redis-tools
         state: present
 
-    - name: Проверить сетевую доступность Redis на db1 (10.10.10.12:6379) с web1
+    - name: Проверить сетевую доступность Redis на db1 (10.10.10.12:{{ redis_port }}) с web1
       ansible.builtin.wait_for:
         host: db1.lab
-        port: 6379
+        port: "{{ redis_port }}"
         timeout: 10
 
     - name: Сгенерировать HTML-дашборд из шаблона Jinja2
