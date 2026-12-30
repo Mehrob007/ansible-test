@@ -276,6 +276,7 @@ case "${1:-help}" in
   up)     cmd_up ;;
   down)   cmd_down ;;
   status) cmd_status ;;
+  ping)   ansible all -i "$LAB_DIR/inventory.ini" -m ping ;;
   ssh)    shift; cmd_ssh "${1:-web1}" ;;
   lint)
     ansible-playbook --syntax-check "$LAB_DIR/playbook.yml"
