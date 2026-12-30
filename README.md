@@ -56,3 +56,7 @@
   make check
   make apply
   ```
+- **Доверие локальному CA при запуске Node.js против `vault-lab`:**
+  ```bash
+  NODE_EXTRA_CA_CERTS=vault-lab/.runtime/tls/ca.crt node script.mjs
+  ```
