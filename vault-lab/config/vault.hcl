@@ -1,3 +1,4 @@
+# Production-режим: веб-интерфейс включён, блокировка памяти (mlock) активна
 ui            = true
 disable_mlock = false
 
