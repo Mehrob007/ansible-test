@@ -11,11 +11,7 @@
 
     - name: Установить базовые утилиты администратора
       ansible.builtin.apt:
-        name:
-          - curl
-          - htop
-          - vim
-          - net-tools
+        name: "{{ admin_packages }}"
         state: present
 
     - name: Прописать внутренние имена ВМ в /etc/hosts (внутренняя сеть 10.10.10.0/24)
