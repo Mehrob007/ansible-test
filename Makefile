@@ -20,3 +20,4 @@ check:
 
 apply:
 	ansible-playbook playbook.yml
+

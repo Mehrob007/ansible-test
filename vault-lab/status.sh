@@ -2,3 +2,4 @@
 set -euo pipefail
 
 docker exec ayon-vault vault status || true
+
