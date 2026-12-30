@@ -2,6 +2,7 @@ services:
   vault:
     image: hashicorp/vault:latest
     container_name: ayon-vault
+    # Автоматический перезапуск при сбое или перезагрузке хоста
     restart: unless-stopped
     command: server
     ports:
