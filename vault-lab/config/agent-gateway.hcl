@@ -22,6 +22,7 @@ auto_auth {
   }
 }
 
+# Шаблон рендеринга секретов из KV-v2 в tmpfs (/secrets/gateway.env)
 template {
   destination = "/secrets/gateway.env"
   perms       = "0440"
