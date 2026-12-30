@@ -49,3 +49,10 @@
   ```bash
   ./lab.sh lint
   ```
+- **Быстрый запуск через `Makefile`:**
+  ```bash
+  make up
+  make ping
+  make check
+  make apply
+  ```
