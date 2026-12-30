@@ -1,3 +1,4 @@
 .lab/
 *.retry
+.ansible-facts/
 
