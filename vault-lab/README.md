@@ -36,7 +36,7 @@ docker compose up -d vault
 - **Проверить, что будет при перезапуске сервера:**
   ```bash
   docker restart ayon-vault
-  docker exec ayon-vault vault status   # увидите Sealed: true!
+  ./status.sh                           # увидите Sealed: true!
   ./step2-init-and-unseal.sh            # снова распечатать 3 ключами
   ```
 - **Остановить и удалить стенд полностью:**
